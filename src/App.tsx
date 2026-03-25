@@ -10,6 +10,7 @@ import Submission from "./pages/Submission";
 import Publications from "./pages/Publications";
 import ImportantDates from "./pages/ImportantDates";
 import Committees from "./pages/Committees";
+import Details from "./pages/Details";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
