@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Award, Building2, FlaskConical, GraduationCap, ArrowRight } from "lucide-react";
+import { Award, Building2, FlaskConical, GraduationCap, ArrowRight, Mic } from "lucide-react";
 import Layout from "@/components/Layout";
 import heroBg from "@/assets/hero-bg.jpg";
 
@@ -10,41 +10,50 @@ const highlights = [
   { icon: FlaskConical, title: "Research & Innovation", desc: "Focused on cutting-edge tech research" },
 ];
 
+const keySpeakers = [
+  { name: "Speaker 1" },
+  { name: "Speaker 2" },
+];
+
 const Index = () => (
   <Layout>
     {/* Hero */}
     <section className="relative min-h-[90vh] flex items-center overflow-hidden">
       <img src={heroBg} alt="" className="absolute inset-0 w-full h-full object-cover" width={1920} height={1080} />
-      <div className="absolute inset-0 hero-overlay opacity-85" />
-      <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-transparent to-transparent" />
+      <div className="absolute inset-0 hero-overlay opacity-90" />
       <div className="relative section-container py-20">
         <div className="max-w-3xl">
-          <div className="animate-fade-up inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-accent/30 bg-accent/10 text-accent text-sm font-medium mb-6">
-            <span className="w-2 h-2 rounded-full bg-accent animate-pulse-glow" />
-            08 April 2026 · Chennai, India
-          </div>
-          <h1 className="animate-fade-up-delay-1 font-display text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground leading-tight mb-4">
-            ICICDT <span className="text-accent">2026</span>
+          <h1 className="animate-fade-up font-display text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground leading-tight mb-2">
+            PERI Institute of Technology
           </h1>
-          <p className="animate-fade-up-delay-2 text-xl md:text-2xl text-primary-foreground/80 font-display font-medium mb-2">
-            International Conference on Intelligent Cyber and Data Technologies
+          <p className="animate-fade-up-delay-1 text-lg md:text-xl text-primary-foreground/80 font-medium mb-1">
+            An Autonomous Institution, NAAC Accredited
           </p>
-          <p className="animate-fade-up-delay-2 text-primary-foreground/60 mb-2">
-            Organized by the Department of Computer Science and Engineering & Department of Computer Technology
+          <div className="animate-fade-up-delay-1 w-20 h-1 bg-primary-foreground/40 rounded my-5" />
+          <p className="animate-fade-up-delay-2 text-primary-foreground/70 mb-1">
+            Organized by the Department of Computer Science and Engineering &amp; Department of Computer Technology
           </p>
-          <p className="animate-fade-up-delay-2 text-primary-foreground/50 text-sm mb-8">
-            PERI Institute of Technology (An Autonomous Institution, NAAC Accredited)
+          <div className="animate-fade-up-delay-2 mt-6 mb-2">
+            <h2 className="font-display text-2xl md:text-3xl lg:text-4xl font-bold text-primary-foreground">
+              ICICDT <span className="text-primary-foreground/90">2026</span>
+            </h2>
+            <p className="text-lg md:text-xl text-primary-foreground/80 mt-1">
+              International Conference on Intelligent Cyber and Data Technologies
+            </p>
+          </div>
+          <p className="animate-fade-up-delay-3 text-primary-foreground/60 text-sm mt-4 mb-8">
+            📅 08 April 2026 · Chennai, India
           </p>
           <div className="animate-fade-up-delay-3 flex flex-wrap gap-4">
             <Link
               to="/submission"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary-foreground text-primary font-semibold hover:bg-primary-foreground/90 transition-colors"
             >
               Submit Paper <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              to="/about"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-primary-foreground/20 text-primary-foreground font-semibold hover:bg-primary-foreground/10 transition-colors"
+              to="/details"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-primary-foreground/30 text-primary-foreground font-semibold hover:bg-primary-foreground/10 transition-colors"
             >
               View Details
             </Link>
@@ -53,8 +62,28 @@ const Index = () => (
       </div>
     </section>
 
-    {/* Intro */}
+    {/* Key Speakers */}
     <section className="section-padding bg-background">
+      <div className="section-container">
+        <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-10 text-foreground">
+          Key <span className="gradient-text">Speakers</span>
+        </h2>
+        <div className="grid sm:grid-cols-2 gap-8 max-w-2xl mx-auto">
+          {keySpeakers.map((speaker, i) => (
+            <div key={i} className="cyber-card text-center animate-fade-up" style={{ animationDelay: `${i * 0.1}s` }}>
+              <div className="w-28 h-28 rounded-full bg-muted mx-auto mb-4 flex items-center justify-center border-2 border-primary/20">
+                <Mic className="w-10 h-10 text-muted-foreground" />
+              </div>
+              <h3 className="font-display font-semibold text-foreground text-lg">{speaker.name}</h3>
+              <p className="text-sm text-muted-foreground mt-1">Speaker photo placeholder</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Intro */}
+    <section className="section-padding bg-muted/50">
       <div className="section-container">
         <div className="max-w-3xl mx-auto text-center animate-fade-up">
           <h2 className="font-display text-2xl md:text-3xl font-bold mb-6 text-foreground">
@@ -68,14 +97,14 @@ const Index = () => (
     </section>
 
     {/* Highlights */}
-    <section className="section-padding bg-muted/50">
+    <section className="section-padding bg-background">
       <div className="section-container">
         <h2 className="font-display text-2xl md:text-3xl font-bold text-center mb-12 text-foreground">
           Why <span className="gradient-text">ICICDT 2026</span>?
         </h2>
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {highlights.map((h, i) => (
-            <div key={i} className={`cyber-card text-center animate-fade-up-delay-${Math.min(i, 3) + 1 > 3 ? 3 : i}`} style={{ animationDelay: `${i * 0.1}s` }}>
+            <div key={i} className="cyber-card text-center animate-fade-up" style={{ animationDelay: `${i * 0.1}s` }}>
               <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-primary/10 text-primary mb-4">
                 <h.icon className="w-6 h-6" />
               </div>
